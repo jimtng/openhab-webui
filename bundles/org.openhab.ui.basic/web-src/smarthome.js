@@ -911,6 +911,7 @@
 				_t.deactivateRefresh();
 			}
 
+			updateFrameDividers(_t.formRow.closest(o.form));
 			_t.visible = state;
 		};
 
