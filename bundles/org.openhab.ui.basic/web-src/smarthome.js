@@ -352,6 +352,37 @@
 		};
 	}
 
+  // Suppress dividers on the bottom visual row by finding the lowest rendered top offset.
+	function updateFrameDividers(frame) {
+		// Bail out if detached or hidden, otherwise every offsetTop reads as 0.
+		if (frame === null || frame.offsetParent === null) {
+			return;
+		}
+
+		var rows = [].filter.call(frame.children, function(row) {
+			return row.classList.contains("mdl-form__row") &&
+				!row.classList.contains(o.formRowHidden);
+		});
+
+		rows.forEach(function(row) {
+			row.classList.remove(o.formRowNoDivider);
+		});
+
+		if (rows.length === 0) {
+			return;
+		}
+
+		var maxTop = Math.max.apply(null, rows.map(function(row) {
+			return row.offsetTop;
+		}));
+
+		rows.forEach(function(row) {
+			if (row.offsetTop === maxTop) {
+				row.classList.add(o.formRowNoDivider);
+			}
+		});
+	}
+
 	/* class Control */
 	function Control(parentNode) {
 		var
@@ -646,7 +677,7 @@
 				}
 				_t.formRow.classList.add(o.formRowHidden);
 			}
-
+			updateFrameDividers(_t.formRow.closest(o.form));
 			_t.visible = state;
 		};
 
@@ -707,6 +738,7 @@
 				_t.formRow.classList.add("mdl-cell--" + sizeDesktop + "-col");
 				_t.cellSizeDesktop = sizeDesktop;
 			}
+			updateFrameDividers(_t.formRow.closest(o.form));
 		}
 
 		_t.applyLocalSettings = function() {
@@ -746,6 +778,7 @@
 		};
 
 		setCellSize(smarthome.UI.cellSizeTablet, smarthome.UI.cellSizeDesktop);
+		updateFrameDividers(_t.formRow.closest(o.form));
 
 		_t.findIcon();
 		_t.iconError = false;
@@ -4142,6 +4175,10 @@
 		smarthome.UI.layoutChangeProxy = new VisibilityChangeProxy(100, 50);
 		smarthome.eventMapper = new EventMapper();
 		smarthome.UI.initControls();
+		document.querySelectorAll(o.form).forEach(updateFrameDividers);
+		window.addEventListener("resize", function() {
+			document.querySelectorAll(o.form).forEach(updateFrameDividers);
+		});
 		smarthome.changeListener = new ChangeListener();
 
 		function updateTheme() {
@@ -4221,6 +4258,7 @@
 	formHidden: "mdl-form--hidden",
 	formControls: ".mdl-form__control, .button-element",
 	formRowHidden: "mdl-form__row--hidden",
+	formRowNoDivider: "mdl-form__row--no-divider",
 	cell12Col: "mdl-cell--12-col",
 	formValue: ".mdl-form__value",
 	formRadio: ".mdl-radio",

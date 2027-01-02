@@ -81,11 +81,10 @@ body {
 	&:last-child {
 		border-bottom: none;
 	}
+}
 
-	&:nth-last-child(2):nth-child(even) {
-		border-bottom: 1px solid #ddd;
-		border-bottom: 1px solid var(--frame-divider-color, #ddd);
-	}
+.mdl-form__row--no-divider {
+	border-bottom: none;
 }
 
 .mdl-form__frame-header {

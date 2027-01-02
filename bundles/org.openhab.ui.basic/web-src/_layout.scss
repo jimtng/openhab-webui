@@ -115,14 +115,11 @@ html.basicui-preferences .page-static__content {
 				height: variables.$form-row-mobile-height-condensed;
 			}
 		}
-		@media screen and (min-width: variables.$layout-tablet-size-threshold) {
-			&:last-child,
-			&:nth-last-child(2):nth-child(even) {
-				border: none;
-			}
-		}
 		&>* {
 			display: block;
+		}
+		&--no-divider {
+			border-bottom: none;
 		}
 		&--height-auto {
 			height: auto;
@@ -161,9 +158,6 @@ html.basicui-preferences .page-static__content {
       // Row dividers
       &:last-child {
         border-bottom: none;
-      }
-      &:nth-last-child(2):nth-child(even) {
-        border-bottom: 1px solid variables.$item-separator-color;
       }
 
       // Children
