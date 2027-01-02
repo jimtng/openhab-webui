@@ -352,7 +352,7 @@
 		};
 	}
 
-  // Suppress dividers on the bottom visual row by finding the lowest rendered top offset.
+	// Suppress dividers on the bottom visual row by finding the lowest rendered top offset.
 	function updateFrameDividers(frame) {
 		// Bail out if detached or hidden, otherwise every offsetTop reads as 0.
 		if (frame === null || frame.offsetParent === null) {
