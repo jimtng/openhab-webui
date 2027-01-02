@@ -816,6 +816,7 @@
 						control.minimizeWidth();
 					}
 				});
+				updateFrameDividers(_t.parentNode);
 			} else {
 				_t.parentNode.classList.add(o.formHidden);
 			}
